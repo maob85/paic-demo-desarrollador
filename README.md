@@ -20,3 +20,28 @@ La función `saludar(nombre, idioma = "es")` está en `src/saludo.ts` y los text
 - Instalar la dependencia de desarrollo (`typescript`): `npm install`.
 - Compilar: `npm run build`. El resultado va a `dist/`, que no se versiona.
 - Probar: `npm test`. Las pruebas usan `node:test` y Node las ejecuta directamente desde `test/*.test.ts`, sin compilar antes.
+
+## API mínima en Python
+
+`api.py` es un servicio HTTP hecho solo con la biblioteca estándar. Reutiliza `saludar` de `hola.py`; los textos están en `textos.py`.
+
+| Petición | Respuesta |
+| --- | --- |
+| `GET /salud` | 200 `{"estado": "ok"}` |
+| `GET /hola?nombre=Ana&idioma=en` | 200 `{"mensaje": "Hello, Ana"}` (`idioma` es opcional; por defecto, `es`) |
+| `GET /hola` sin `nombre`, con el nombre vacío o con un idioma desconocido | 400 `{"error": "…"}` con el motivo |
+| Cualquier otra ruta | 404 `{"error": "…"}` |
+
+- Ejecutarlo: `python api.py`. Escucha en el puerto de la variable `PUERTO` (8080 por defecto), por ejemplo `PUERTO=9000 python api.py`.
+- Probarlo a mano: `curl "http://localhost:8080/hola?nombre=Ana&idioma=en"`.
+- Pruebas: `python -m unittest` (ejecuta también las del saludo). Las de la API levantan el servidor en un puerto libre que elige el sistema.
+
+### Contenedor
+
+El `Dockerfile` parte de `python:3.12-slim`, copia solo `hola.py`, `textos.py` y `api.py`, y ejecuta `python api.py` con un usuario sin privilegios (`app`). Expone el puerto 8080 y tiene un `HEALTHCHECK` que cada 30 s pide `/salud`; si falla tres veces seguidas, Docker marca el contenedor como `unhealthy`.
+
+```sh
+docker build -t paic-demo-api .
+docker run --rm -p 8080:8080 paic-demo-api
+docker inspect --format '{{.State.Health.Status}}' <contenedor>   # healthy tras unos segundos
+```

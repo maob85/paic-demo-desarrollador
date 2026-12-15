@@ -20,3 +20,28 @@ Las tareas de la demostración piden tres piezas pequeñas: un saludo en Python,
 - Instalar: `npm install` (la única dependencia de desarrollo es `typescript`).
 - Compilar: `npm run build` (genera `dist/`, que no se versiona).
 - Probar: `npm test` (usa `node:test`; Node ejecuta los `.ts` directamente, sin compilar antes).
+
+## API mínima (`api.py`)
+
+Servicio HTTP en Python, solo con la biblioteca estándar. Usa `saludar` de `hola.py`.
+
+| Petición | Respuesta |
+| --- | --- |
+| `GET /salud` | 200 `{"estado": "ok"}` |
+| `GET /hola?nombre=Ana&idioma=en` | 200 `{"mensaje": "Hello, Ana"}` (`idioma` es opcional; por defecto, `es`) |
+| `GET /hola` sin `nombre`, con `nombre` vacío o con un idioma desconocido | 400 `{"error": "…"}`, con el motivo |
+| Cualquier otra ruta | 404 `{"error": "…"}` |
+
+- Ejecutar: `python api.py` (puerto 8080) o `PUERTO=9000 python api.py`.
+- Probar a mano: `curl "http://localhost:8080/hola?nombre=Ana&idioma=en"`
+- Pruebas: `python -m unittest` (levantan el servidor en un puerto libre que elige el sistema).
+
+### Contenedor
+
+El `Dockerfile` parte de `python:3.12-slim`, copia solo `hola.py`, `api.py` y `textos.json`, y ejecuta el servicio con un usuario sin privilegios (`servicio`). Su `HEALTHCHECK` consulta `/salud` cada 30 s, en el mismo `PUERTO` que usa el servicio.
+
+```sh
+docker build -t paic-demo-api .
+docker run --rm -p 8080:8080 paic-demo-api
+docker inspect --format '{{.State.Health.Status}}' <contenedor>   # healthy
+```

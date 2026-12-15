@@ -12,5 +12,11 @@
     "ayuda_nombre": "Nombre de la persona a saludar.",
     "ayuda_idioma": "Idioma del saludo: es o en (por defecto, es).",
     "error": "Error: {mensaje}"
+  },
+  "api": {
+    "falta_nombre": "Falta el parámetro «nombre». Ejemplo: /hola?nombre=Ana&idioma=es",
+    "ruta_desconocida": "Ruta desconocida: «{ruta}». Usa /salud o /hola.",
+    "escuchando": "Servicio escuchando en el puerto {puerto}.",
+    "puerto_invalido": "PUERTO debe ser un número entre 1 y 65535; se recibió «{valor}»."
   }
 }

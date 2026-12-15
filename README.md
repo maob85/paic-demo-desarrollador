@@ -12,3 +12,7 @@ Las tareas de la demostración piden tres piezas pequeñas: un saludo en Python,
 
 - Ejecutar: `python hola.py Ana --idioma en` (idiomas: `es`, por defecto, y `en`).
 - Probar: `python -m unittest`
+
+## Cómo se firma
+
+Este repositorio es solo de demostración.

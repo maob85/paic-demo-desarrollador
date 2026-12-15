@@ -12,3 +12,11 @@ Las tareas de la demostración piden tres piezas pequeñas: un saludo en Python,
 
 - Ejecutarlo: `python hola.py Ana --idioma en` (idiomas: `es`, por defecto, y `en`).
 - Probarlo: `python -m unittest`.
+
+## Saludo en TypeScript
+
+La función `saludar(nombre, idioma = "es")` está en `src/saludo.ts` y los textos, en `src/textos.ts`. Hace falta Node.js 22.18 o posterior.
+
+- Instalar la dependencia de desarrollo (`typescript`): `npm install`.
+- Compilar: `npm run build`. El resultado va a `dist/`, que no se versiona.
+- Probar: `npm test`. Las pruebas usan `node:test` y Node las ejecuta directamente desde `test/*.test.ts`, sin compilar antes.

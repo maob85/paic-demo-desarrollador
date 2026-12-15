@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    // Node ejecuta las pruebas quitando los tipos, sin compilar: solo vale
+    // sintaxis TypeScript que se pueda borrar (nada de enum ni namespace).
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    // Los imports llevan .ts para que Node los resuelva en las pruebas;
+    // tsc los reescribe a .js en dist/.
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}

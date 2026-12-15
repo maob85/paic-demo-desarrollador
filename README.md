@@ -12,3 +12,11 @@ Las tareas de la demostración piden tres piezas pequeñas: un saludo en Python,
 
 - Ejecutar: `python hola.py Ana --idioma en` (idiomas: `es`, por defecto, y `en`).
 - Probar: `python -m unittest`
+
+## Saludo en TypeScript
+
+`src/saludo.ts` exporta `saludar(nombre, idioma = "es")` («Hola, Ana» / «Hello, Ana»). Requiere Node ≥ 22.18.
+
+- Instalar: `npm install` (la única dependencia de desarrollo es `typescript`).
+- Compilar: `npm run build` (genera `dist/`, que no se versiona).
+- Probar: `npm test` (usa `node:test`; Node ejecuta los `.ts` directamente, sin compilar antes).

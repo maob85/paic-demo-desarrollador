@@ -1,0 +1,19 @@
+{
+  "name": "saludo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Función de saludo en español e inglés (demostración del Gemelo desarrollador).",
+  "type": "module",
+  "main": "dist/saludo.js",
+  "types": "dist/saludo.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

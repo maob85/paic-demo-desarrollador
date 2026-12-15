@@ -7,3 +7,8 @@ Repositorio de demostración del **Gemelo desarrollador** de PAIC. Aquí un Geme
 - El Gemelo trabaja en ramas `gemelo/<identificador de la tarea>` y **no puede fusionar**.
 
 Las tareas de la demostración piden tres piezas pequeñas: un saludo en Python, el mismo saludo en TypeScript y una API mínima con `/salud` y `/hola`.
+
+## Saludo en Python
+
+- Ejecutar: `python hola.py Ana --idioma en` (idiomas: `es`, por defecto, y `en`).
+- Probar: `python -m unittest`

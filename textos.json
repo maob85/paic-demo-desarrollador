@@ -1,0 +1,16 @@
+{
+  "saludos": {
+    "es": "Hola, {nombre}",
+    "en": "Hello, {nombre}"
+  },
+  "errores": {
+    "nombre_vacio": "El nombre no puede estar vacío.",
+    "idioma_desconocido": "Idioma desconocido: «{idioma}». Usa uno de estos: {soportados}."
+  },
+  "cli": {
+    "descripcion": "Imprime un saludo.",
+    "ayuda_nombre": "Nombre de la persona a saludar.",
+    "ayuda_idioma": "Idioma del saludo: es o en (por defecto, es).",
+    "error": "Error: {mensaje}"
+  }
+}

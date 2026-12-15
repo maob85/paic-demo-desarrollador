@@ -16,13 +16,13 @@ def ejecutar(*args):
 
 class PruebasSaludar(unittest.TestCase):
     def test_espanol_por_defecto(self):
-        self.assertEqual(saludar("Ana"), "Hola, Ana")
+        self.assertEqual(saludar("Ana"), "¡Hola, Ana! Qué alegría verte.")
 
     def test_espanol_explicito(self):
-        self.assertEqual(saludar("Ana", "es"), "Hola, Ana")
+        self.assertEqual(saludar("Ana", "es"), "¡Hola, Ana! Qué alegría verte.")
 
     def test_ingles(self):
-        self.assertEqual(saludar("Ana", "en"), "Hello, Ana")
+        self.assertEqual(saludar("Ana", "en"), "Hi, Ana! Great to see you.")
 
     def test_nombre_vacio(self):
         for nombre in ("", "   ", "\t\n"):
@@ -39,12 +39,12 @@ class PruebasLineaDeComandos(unittest.TestCase):
     def test_ingles(self):
         r = ejecutar("Ana", "--idioma", "en")
         self.assertEqual(r.returncode, 0)
-        self.assertEqual(r.stdout, "Hello, Ana\n")
+        self.assertEqual(r.stdout, "Hi, Ana! Great to see you.\n")
 
     def test_espanol_por_defecto(self):
         r = ejecutar("Ana")
         self.assertEqual(r.returncode, 0)
-        self.assertEqual(r.stdout, "Hola, Ana\n")
+        self.assertEqual(r.stdout, "¡Hola, Ana! Qué alegría verte.\n")
 
     def test_idioma_desconocido_falla(self):
         r = ejecutar("Ana", "--idioma", "fr")

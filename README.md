@@ -15,7 +15,7 @@ Las tareas de la demostración piden tres piezas pequeñas: un saludo en Python,
 
 ## Saludo en TypeScript
 
-`src/saludo.ts` exporta `saludar(nombre, idioma = "es")` («Hola, Ana» / «Hello, Ana»). Requiere Node ≥ 22.18.
+`src/saludo.ts` exporta `saludar(nombre, idioma = "es")` («¡Hola, Ana! Qué alegría verte.» / «Hi, Ana! Great to see you.»). Requiere Node ≥ 22.18.
 
 - Instalar: `npm install` (la única dependencia de desarrollo es `typescript`).
 - Compilar: `npm run build` (genera `dist/`, que no se versiona).
@@ -28,7 +28,7 @@ Servicio HTTP en Python, solo con la biblioteca estándar. Usa `saludar` de `hol
 | Petición | Respuesta |
 | --- | --- |
 | `GET /salud` | 200 `{"estado": "ok"}` |
-| `GET /hola?nombre=Ana&idioma=en` | 200 `{"mensaje": "Hello, Ana"}` (`idioma` es opcional; por defecto, `es`) |
+| `GET /hola?nombre=Ana&idioma=en` | 200 `{"mensaje": "Hi, Ana! Great to see you."}` (`idioma` es opcional; por defecto, `es`) |
 | `GET /hola` sin `nombre`, con `nombre` vacío o con un idioma desconocido | 400 `{"error": "…"}`, con el motivo |
 | Cualquier otra ruta | 404 `{"error": "…"}` |
 

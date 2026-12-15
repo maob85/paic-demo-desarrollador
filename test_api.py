@@ -40,11 +40,11 @@ class PruebasApi(unittest.TestCase):
 
     def test_hola_ingles(self):
         self.assertEqual(
-            self.pedir("/hola?nombre=Ana&idioma=en"), (200, {"mensaje": "Hello, Ana"})
+            self.pedir("/hola?nombre=Ana&idioma=en"), (200, {"mensaje": "Hi, Ana! Great to see you."})
         )
 
     def test_hola_espanol_por_defecto(self):
-        self.assertEqual(self.pedir("/hola?nombre=Ana"), (200, {"mensaje": "Hola, Ana"}))
+        self.assertEqual(self.pedir("/hola?nombre=Ana"), (200, {"mensaje": "¡Hola, Ana! Qué alegría verte."}))
 
     def test_hola_sin_nombre(self):
         codigo, cuerpo = self.pedir("/hola?idioma=en")

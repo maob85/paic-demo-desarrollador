@@ -1,7 +1,7 @@
 {
   "saludos": {
-    "es": "Hola, {nombre}",
-    "en": "Hello, {nombre}"
+    "es": "¡Hola, {nombre}! Qué alegría verte.",
+    "en": "Hi, {nombre}! Great to see you."
   },
   "errores": {
     "nombre_vacio": "El nombre no puede estar vacío.",

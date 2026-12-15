@@ -2,8 +2,8 @@
 // Son los mismos que usa la versión en Python (textos.json).
 export const textos = {
   saludos: {
-    es: "Hola, {nombre}",
-    en: "Hello, {nombre}",
+    es: "¡Hola, {nombre}! Qué alegría verte.",
+    en: "Hi, {nombre}! Great to see you.",
   },
   errores: {
     nombreVacio: "El nombre no puede estar vacío.",
